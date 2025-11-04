@@ -1,0 +1,162 @@
+{
+	"info": {
+		"_postman_id": "token-insight-api",
+		"name": "Token Insight API",
+		"description": "Collection for Token Insight API endpoints",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/health",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"health"
+					]
+				},
+				"description": "Check if the API server is running"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Token Insight",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"vs_currency\": \"usd\",\n  \"history_days\": 7\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/token/:id/insight",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"token",
+						":id",
+						"insight"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "chainlink",
+							"description": "CoinGecko token ID (e.g., chainlink, bitcoin, ethereum)"
+						}
+					]
+				},
+				"description": "Get AI-generated insights for a cryptocurrency token. Returns market data from CoinGecko and AI analysis from Gemini."
+			},
+			"response": []
+		},
+		{
+			"name": "Get Token Insight (Default)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/token/:id/insight",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"token",
+						":id",
+						"insight"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "chainlink",
+							"description": "CoinGecko token ID"
+						}
+					]
+				},
+				"description": "Get token insight with default parameters (vs_currency=usd, history_days=7)"
+			},
+			"response": []
+		},
+		{
+			"name": "Get Token Insight (30 days)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"vs_currency\": \"usd\",\n  \"history_days\": 30\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{base_url}}/api/token/:id/insight",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"token",
+						":id",
+						"insight"
+					],
+					"variable": [
+						{
+							"key": "id",
+							"value": "bitcoin",
+							"description": "CoinGecko token ID"
+						}
+					]
+				},
+				"description": "Get token insight with 30 days of historical data"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:3000",
+			"type": "string"
+		}
+	]
+}
+
